@@ -52,8 +52,10 @@ dan menawarkan download + install versi baru di dalam aplikasi.
   dipakai: produk contoh, keranjang, checkout, pesanan, dan admin
   lokal tersimpan di HP dan bertahan setelah aplikasi ditutup.
 - **Auto-update** — cek rilis GitHub terbaru sesudah beranda stabil
-  15 detik (hanya sekali per pembukaan); versi baru diunduh dan
-  diinstall dari dalam aplikasi. Kegagalan jaringan tidak
+  15 detik (hanya sekali per pembukaan) lewat redirect halaman
+  rilis, tanpa bergantung API GitHub yang bisa kena batas 403;
+  versi baru diunduh dan diinstall dari dalam aplikasi. Kegagalan
+  cek update tidak menampilkan kode error mentah dan tidak
   mengganggu belanja.
 - **Tempel & salin clipboard** — semua kolom input (Project URL,
   publishable key, login/daftar, pencarian, checkout, form admin,
@@ -124,14 +126,14 @@ ditambahkan kemudian tanpa mengubah aplikasi secara besar.
 
 ## Teknis
 
-- Paket `com.dwda.pasargelap`, versi 1.0.4, Android 8.0+ (API 26),
+- Paket `com.dwda.pasargelap`, versi 1.0.5, Android 8.0+ (API 26),
   target API 35, arsitektur arm64-v8a + armeabi-v7a.
 - UI digambar Rust dengan OpenGL ES di atas NativeActivity; keyboard
   teks in-app Rust. Glue Java hanya dua kelas tipis: `MainActivity`
   (meneruskan window insets status/navigation bar/cutout ke Rust)
   dan `ApkProvider` (content:// untuk installer update). Tidak ada
   logika bisnis/UI di Java/Kotlin, tidak ada WebView.
-- HTTPS ke Supabase REST/Auth dan GitHub API dari Rust lewat JNI
+- HTTPS ke Supabase REST/Auth dan GitHub (redirect rilis) dari Rust lewat JNI
   `HttpURLConnection`; clipboard Android (tempel/salin) juga lewat
   JNI `ClipboardManager`. Hanya anon/publishable key yang disimpan
   lokal di HP; tidak ada server key di APK.
