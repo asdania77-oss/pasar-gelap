@@ -1,0 +1,105 @@
+# PASAR GELAP — Aplikasi Jualan Online Android
+
+Aplikasi toko online **native Android full Rust** (UI + logika bisnis Rust asli,
+bukan WebView/PWA) dengan backend **Supabase**. Tema gelap premium hitam
+aksen hijau-oranye, tombol oval membulat, mobile-first.
+
+**Pembuat: Duha / DWDA** — Lombok Timur, Indonesia.
+
+## Download
+
+Unduh APK terbaru dari halaman
+[Releases](https://github.com/asdania77-oss/pasar-gelap/releases/latest),
+lalu install di HP Android (izinkan "install dari sumber tidak dikenal"
+bila diminta). Aplikasi mengecek update sendiri setiap dibuka dan
+menawarkan download + install versi baru di dalam aplikasi.
+
+## Fitur
+
+- **Beranda** — pencarian, banner diskon, kategori (Sepatu, Tas, Jam,
+  Elektronik, Pakaian), grid Produk Pilihan dengan rating, terjual,
+  harga coret, dan tombol Beli.
+- **Detail produk** — gambar besar, diskon, rating/terjual/stok,
+  pilihan varian/ukuran, jumlah, deskripsi, Tambah ke Keranjang,
+  Beli Sekarang.
+- **Keranjang & checkout** — ubah jumlah, hapus item, nama/HP/alamat
+  penerima, subtotal + ongkir (gratis ongkir belanja ≥ Rp500.000),
+  pembayaran **COD / Transfer Bank / QRIS manual**, nomor pesanan
+  otomatis.
+- **Pesanan** — daftar order dengan status Menunggu Pembayaran,
+  Diproses, Dikirim, Selesai, Dibatalkan.
+- **Akun** — mode tamu (belanja langsung tanpa login), login/daftar
+  Supabase, Pengaturan Supabase, Cek Update, masuk Admin.
+- **Admin toko** — PIN lokal (awal `1234`, bisa diganti di aplikasi)
+  dan/atau role admin Supabase: tambah/edit/hapus produk (nama,
+  kategori, harga, harga coret, stok, deskripsi, URL foto, varian),
+  lihat pesanan masuk + ubah status, ringkasan produk/pesanan/omzet.
+- **Mode demo lokal** — tanpa Supabase pun aplikasi langsung bisa
+  dipakai: produk contoh, keranjang, checkout, pesanan, dan admin
+  lokal tersimpan di HP dan bertahan setelah aplikasi ditutup.
+- **Auto-update** — cek rilis GitHub terbaru saat aplikasi dibuka;
+  versi baru diunduh dan diinstall dari dalam aplikasi.
+
+## Menyambungkan Supabase (opsional, tanpa rebuild)
+
+1. Buat project gratis di [supabase.com](https://supabase.com).
+2. Buka **SQL Editor → New query**, tempel seluruh isi
+   [`supabase/schema.sql`](supabase/schema.sql), lalu **Run**.
+   Skema membuat tabel `categories`, `products`, `orders`,
+   `order_items`, `profiles`, Row Level Security yang aman (publik
+   hanya membaca produk aktif, customer hanya order miliknya, admin
+   mengelola produk/order), bucket Storage `product-images`
+   (baca publik, tulis admin), dan seed 10 produk contoh.
+3. Di Supabase buka **Settings → API**: salin **Project URL** dan
+   **anon public key** (publishable key). **Jangan pernah** memakai
+   `service_role` key di aplikasi.
+4. Di aplikasi: **Akun → Pengaturan Supabase** → isi Project URL +
+   anon key → **Simpan Pengaturan** → **Tes Koneksi** →
+   **Sinkronkan Produk**. Katalog, login, dan order mulai memakai
+   Supabase; bila jaringan gagal, aplikasi menampilkan pesan jelas
+   dan tetap memakai data lokal.
+
+### Menjadikan akunmu admin
+
+Daftar akun dulu di aplikasi (Akun → Daftar), lalu di SQL Editor
+Supabase jalankan:
+
+```sql
+update public.profiles set role = 'admin'
+where email = 'emailmu@contoh.id';
+```
+
+Login ulang di aplikasi; menu Admin Toko terbuka tanpa PIN dan
+perubahan produk/status order terkirim ke Supabase. Foto produk bisa
+diunggah ke bucket `product-images` lalu URL publiknya ditempel ke
+kolom URL foto saat edit produk.
+
+## Pembayaran
+
+MVP memakai pembayaran manual: **COD** (bayar di tempat),
+**Transfer Bank**, dan **QRIS manual** dengan status menunggu
+pembayaran/konfirmasi admin. Struktur `payment_method` +
+`payment_status` sudah disiapkan agar payment gateway (mis. Midtrans
+via Supabase Edge Function, server key hanya di server) bisa
+ditambahkan kemudian tanpa mengubah aplikasi secara besar.
+
+## Teknis
+
+- Paket `com.dwda.pasargelap`, versi 1.0.0, Android 8.0+ (API 26),
+  target API 35, arsitektur arm64-v8a + armeabi-v7a.
+- UI digambar Rust dengan OpenGL ES di atas NativeActivity; keyboard
+  teks in-app Rust. Glue Java hanya dua kelas tipis: `MainActivity`
+  (meneruskan window insets status/navigation bar/cutout ke Rust)
+  dan `ApkProvider` (content:// untuk installer update). Tidak ada
+  logika bisnis/UI di Java/Kotlin, tidak ada WebView.
+- HTTPS ke Supabase REST/Auth dan GitHub API dari Rust lewat JNI
+  `HttpURLConnection`. Hanya anon/publishable key yang disimpan
+  lokal di HP; tidak ada server key di APK.
+- Izin Android hanya Internet dan install packages (untuk update).
+- Data lokal (keranjang, pesanan, produk admin, pengaturan, PIN)
+  disimpan sebagai JSON di penyimpanan internal aplikasi.
+
+## Lisensi / kredit
+
+Dibuat oleh **Duha / DWDA**. Produk contoh di mode demo/seed hanya
+contoh katalog umum.
