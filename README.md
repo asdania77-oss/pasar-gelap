@@ -55,13 +55,30 @@ dan menawarkan download + install versi baru di dalam aplikasi.
   15 detik (hanya sekali per pembukaan); versi baru diunduh dan
   diinstall dari dalam aplikasi. Kegagalan jaringan tidak
   mengganggu belanja.
+- **Tempel & salin clipboard** — semua kolom input (Project URL,
+  publishable key, login/daftar, pencarian, checkout, form admin,
+  PIN) bisa ditempel dari clipboard: ketuk kolom lalu tombol
+  **Tempel** di keyboard, atau **tekan lama** kolomnya. Tombol
+  **Salin** menyalin isi kolom aktif. Tempelan dirapikan otomatis
+  (spasi/baris baru URL & key dibuang, PIN hanya menerima digit).
 - **Diagnostik crash** — tahap startup terakhir + catatan panic
   disimpan di HP; bila sesi sebelumnya berhenti sebelum beranda
   stabil, pembukaan berikutnya menampilkan dialog Catatan Error
   Terakhir (tahap + pesan) dengan tombol Salin Log, Hapus Log,
   dan Lanjut / Coba Lagi.
 
-## Menyambungkan Supabase (opsional, tanpa rebuild)
+## Menyambungkan Supabase
+
+Project Supabase toko ini **sudah terisi sebagai bawaan aplikasi**
+(Project URL + publishable key publik dengan Row Level Security),
+jadi tidak wajib menempel apa pun: buka **Akun → Pengaturan
+Supabase** → **Tes Koneksi** → **Sinkronkan Produk**. Kolom tetap
+bisa diganti ke project sendiri lewat tombol **Tempel** / tekan
+lama kolom, lalu **Simpan Pengaturan**; pengaturan yang disimpan
+sendiri tidak ditimpa bawaan. **Jangan pernah** memakai
+`service_role` key di aplikasi.
+
+Mau memakai project Supabase sendiri? Tanpa rebuild:
 
 1. Buat project gratis di [supabase.com](https://supabase.com).
 2. Buka **SQL Editor → New query**, tempel seluruh isi
@@ -74,8 +91,9 @@ dan menawarkan download + install versi baru di dalam aplikasi.
 3. Di Supabase buka **Settings → API**: salin **Project URL** dan
    **anon public key** (publishable key). **Jangan pernah** memakai
    `service_role` key di aplikasi.
-4. Di aplikasi: **Akun → Pengaturan Supabase** → isi Project URL +
-   anon key → **Simpan Pengaturan** → **Tes Koneksi** →
+4. Di aplikasi: **Akun → Pengaturan Supabase** → tempel Project URL
+   + anon/publishable key (tombol **Tempel** di keyboard atau tekan
+   lama kolomnya) → **Simpan Pengaturan** → **Tes Koneksi** →
    **Sinkronkan Produk**. Katalog, login, dan order mulai memakai
    Supabase; bila jaringan gagal, aplikasi menampilkan pesan jelas
    dan tetap memakai data lokal.
@@ -106,7 +124,7 @@ ditambahkan kemudian tanpa mengubah aplikasi secara besar.
 
 ## Teknis
 
-- Paket `com.dwda.pasargelap`, versi 1.0.3, Android 8.0+ (API 26),
+- Paket `com.dwda.pasargelap`, versi 1.0.4, Android 8.0+ (API 26),
   target API 35, arsitektur arm64-v8a + armeabi-v7a.
 - UI digambar Rust dengan OpenGL ES di atas NativeActivity; keyboard
   teks in-app Rust. Glue Java hanya dua kelas tipis: `MainActivity`
@@ -114,7 +132,8 @@ ditambahkan kemudian tanpa mengubah aplikasi secara besar.
   dan `ApkProvider` (content:// untuk installer update). Tidak ada
   logika bisnis/UI di Java/Kotlin, tidak ada WebView.
 - HTTPS ke Supabase REST/Auth dan GitHub API dari Rust lewat JNI
-  `HttpURLConnection`. Hanya anon/publishable key yang disimpan
+  `HttpURLConnection`; clipboard Android (tempel/salin) juga lewat
+  JNI `ClipboardManager`. Hanya anon/publishable key yang disimpan
   lokal di HP; tidak ada server key di APK.
 - Izin Android hanya Internet dan install packages (untuk update).
 - Data lokal (keranjang, pesanan, produk admin, pengaturan, PIN)
