@@ -18,7 +18,16 @@ dan menawarkan download + install versi baru di dalam aplikasi.
 
 - **Beranda** — pencarian, banner diskon, kategori (Sepatu, Tas, Jam,
   Elektronik, Pakaian), grid Produk Pilihan dengan rating, terjual,
-  harga coret, dan tombol Beli.
+  harga coret, tombol Beli, dan tombol refresh ↻ di header.
+- **Refresh halaman** — semua halaman utama (Beranda, Detail Produk,
+  Keranjang, Pesanan, Akun, Admin Toko, Pesanan Masuk) bisa
+  **ditarik ke bawah untuk refresh** saat posisi scroll paling atas:
+  indikator "Tarik untuk refresh" → "Lepaskan untuk refresh" →
+  spinner "Memperbarui…". Refresh memuat ulang data lokal terbaru,
+  menghitung ulang keranjang terhadap harga/stok terbaru (item yang
+  produknya hilang dibersihkan), dan bila Supabase terkonfigurasi
+  menyinkronkan katalog dari server. Bila jaringan gagal, pesan
+  error singkat tampil dan data lama tetap dipakai.
 - **Detail produk** — gambar besar, diskon, rating/terjual/stok,
   pilihan varian/ukuran, jumlah, deskripsi, Tambah ke Keranjang,
   Beli Sekarang.
@@ -92,7 +101,7 @@ ditambahkan kemudian tanpa mengubah aplikasi secara besar.
 
 ## Teknis
 
-- Paket `com.dwda.pasargelap`, versi 1.0.1, Android 8.0+ (API 26),
+- Paket `com.dwda.pasargelap`, versi 1.0.2, Android 8.0+ (API 26),
   target API 35, arsitektur arm64-v8a + armeabi-v7a.
 - UI digambar Rust dengan OpenGL ES di atas NativeActivity; keyboard
   teks in-app Rust. Glue Java hanya dua kelas tipis: `MainActivity`
