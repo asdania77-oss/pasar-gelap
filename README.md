@@ -28,6 +28,11 @@ dan menawarkan download + install versi baru di dalam aplikasi.
   produknya hilang dibersihkan), dan bila Supabase terkonfigurasi
   menyinkronkan katalog dari server. Bila jaringan gagal, pesan
   error singkat tampil dan data lama tetap dipakai.
+- **Scroll responsif & mulus** — konten mengikuti jari 1:1 sejak
+  gerakan kecil, lemparan jari lanjut meluncur (fling) lalu berhenti
+  halus, frame mengikuti vsync layar tanpa jeda buatan, teks digambar
+  ter-batch, dan kartu di luar layar tidak digambar. Saat diam,
+  aplikasi tidak menggambar ulang layar yang sama (hemat baterai).
 - **Detail produk** — gambar besar, diskon, rating/terjual/stok,
   pilihan varian/ukuran, jumlah, deskripsi, Tambah ke Keranjang,
   Beli Sekarang.
@@ -101,7 +106,7 @@ ditambahkan kemudian tanpa mengubah aplikasi secara besar.
 
 ## Teknis
 
-- Paket `com.dwda.pasargelap`, versi 1.0.2, Android 8.0+ (API 26),
+- Paket `com.dwda.pasargelap`, versi 1.0.3, Android 8.0+ (API 26),
   target API 35, arsitektur arm64-v8a + armeabi-v7a.
 - UI digambar Rust dengan OpenGL ES di atas NativeActivity; keyboard
   teks in-app Rust. Glue Java hanya dua kelas tipis: `MainActivity`
