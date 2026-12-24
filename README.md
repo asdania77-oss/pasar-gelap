@@ -11,8 +11,8 @@ aksen hijau-oranye, tombol oval membulat, mobile-first.
 Unduh APK terbaru dari halaman
 [Releases](https://github.com/asdania77-oss/pasar-gelap/releases/latest),
 lalu install di HP Android (izinkan "install dari sumber tidak dikenal"
-bila diminta). Aplikasi mengecek update sendiri setiap dibuka dan
-menawarkan download + install versi baru di dalam aplikasi.
+bila diminta). Aplikasi mengecek update sendiri sesudah beranda stabil (15 detik)
+dan menawarkan download + install versi baru di dalam aplikasi.
 
 ## Fitur
 
@@ -37,8 +37,15 @@ menawarkan download + install versi baru di dalam aplikasi.
 - **Mode demo lokal** — tanpa Supabase pun aplikasi langsung bisa
   dipakai: produk contoh, keranjang, checkout, pesanan, dan admin
   lokal tersimpan di HP dan bertahan setelah aplikasi ditutup.
-- **Auto-update** — cek rilis GitHub terbaru saat aplikasi dibuka;
-  versi baru diunduh dan diinstall dari dalam aplikasi.
+- **Auto-update** — cek rilis GitHub terbaru sesudah beranda stabil
+  15 detik (hanya sekali per pembukaan); versi baru diunduh dan
+  diinstall dari dalam aplikasi. Kegagalan jaringan tidak
+  mengganggu belanja.
+- **Diagnostik crash** — tahap startup terakhir + catatan panic
+  disimpan di HP; bila sesi sebelumnya berhenti sebelum beranda
+  stabil, pembukaan berikutnya menampilkan dialog Catatan Error
+  Terakhir (tahap + pesan) dengan tombol Salin Log, Hapus Log,
+  dan Lanjut / Coba Lagi.
 
 ## Menyambungkan Supabase (opsional, tanpa rebuild)
 
@@ -85,7 +92,7 @@ ditambahkan kemudian tanpa mengubah aplikasi secara besar.
 
 ## Teknis
 
-- Paket `com.dwda.pasargelap`, versi 1.0.0, Android 8.0+ (API 26),
+- Paket `com.dwda.pasargelap`, versi 1.0.1, Android 8.0+ (API 26),
   target API 35, arsitektur arm64-v8a + armeabi-v7a.
 - UI digambar Rust dengan OpenGL ES di atas NativeActivity; keyboard
   teks in-app Rust. Glue Java hanya dua kelas tipis: `MainActivity`
